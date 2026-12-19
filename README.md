@@ -1,5 +1,7 @@
 # HRMS Lite · 人事主数据与流程平台
 
+> GitHub 仓库：<https://github.com/Janthrven/hrms-lite>
+
 一个用 **Java / Spring Boot** 实现的企业人事后端学习项目：组织架构、员工主数据、入转调离、RBAC、CSV 数据迁移、飞书/电子签/门禁 Mock 集成、审计日志、Redis 幂等与 Kafka 事件。
 
 > 这是个人学习项目，不是库洛游戏的生产系统。飞书、电子签、门禁都是 **Mock Adapter**，用于验证接口契约、重试、幂等和最终一致性设计。
@@ -128,6 +130,8 @@ ONBOARD          CONFIRM           RESIGN
 要求：JDK 21、Maven 3.9+（或使用仓库里的 Maven Wrapper）。
 
 ```bash
+git clone https://github.com/Janthrven/hrms-lite.git
+cd hrms-lite
 mvn spring-boot:run
 ```
 
