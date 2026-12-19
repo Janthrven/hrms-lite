@@ -163,7 +163,15 @@ mvn test
 
 - `CsvEmployeeParserTest`：表头归一化、snake_case、必填列校验；
 - `EmployeeServiceTest`：转正状态流转、非法状态拒绝；
+- `DepartmentCacheSerializationTest`：部门树在 Redis JSON 序列化下可往返；
 - `AuthAndLifecycleIntegrationTest`：登录、RBAC、未登录 401、入职→转正端到端。
+
+### 本地验证记录
+
+- H2 `dev` profile：10 个自动化测试全部通过；接口冒烟测试通过（登录、部门树、入职→转正→调动、CSV 迁移、幂等重放、外部同步、审计）。
+- 本地便携服务：MySQL 8.0.29 + Redis 5.0.14.1 + Kafka 3.9.1 验证了完整链路；部门树缓存二次读取正常；Kafka 消费写入 `event_log`（入职/转正/调动共 3 条事件）。
+- 这台机器没有安装 Docker，`docker compose up --build` 尚未在本机实际执行；Compose 配置按 MySQL 8.4 / Redis 7.4 / Kafka 3.9.0 编写。
+- 本地 Redis 5 较旧：`/actuator/health` 的 Redis health indicator 解析 `INFO` 会报错，但幂等键、部门树缓存等 Redis 读写均验证正常；Docker 使用 Redis 7.4，尚未在本机验证该版本的健康检查。
 
 ## API 示例
 

@@ -193,7 +193,7 @@ void sync(Employee employee);
 - 纯单元测试：CSV 解析、员工状态流转（Mockito）；
 - 集成测试：`@SpringBootTest` + MockMvc + H2，覆盖登录、401、入职→转正；
 - 本地开发 profile 不依赖 Docker，方便快速验证；
-- 完整栈通过 Docker Compose 验证（MySQL / Redis / Kafka）。
+- 完整栈已在本机用便携 MySQL 8.0.29 / Redis 5.0.14.1 / Kafka 3.9.1 验证；Docker Compose 配置已提供，但本机没有安装 Docker，尚未执行 `docker compose up --build`。
 
 测试里没有使用 Testcontainers，因为本地机器没有 Docker；后续可以加 Testcontainers 集成测试，进一步贴近 MySQL/Redis/Kafka 的真实行为。
 

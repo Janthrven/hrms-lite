@@ -54,15 +54,18 @@ public class DepartmentService {
                 children.computeIfAbsent(parentId, key -> new ArrayList<>()).add(department);
             }
         }
-        return roots.stream().map(root -> buildNode(root, children)).toList();
+        List<DepartmentNode> nodes = new ArrayList<>();
+        for (Department root : roots) {
+            nodes.add(buildNode(root, children));
+        }
+        return nodes;
     }
 
     private DepartmentNode buildNode(Department department, Map<Long, List<Department>> children) {
-        List<DepartmentNode> childNodes = children
-                .getOrDefault(department.getId(), List.of())
-                .stream()
-                .map(child -> buildNode(child, children))
-                .toList();
+        List<DepartmentNode> childNodes = new ArrayList<>();
+        for (Department child : children.getOrDefault(department.getId(), List.of())) {
+            childNodes.add(buildNode(child, children));
+        }
         return new DepartmentNode(
                 department.getId(),
                 department.getCode(),
