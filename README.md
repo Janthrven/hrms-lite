@@ -149,6 +149,8 @@ mvn spring-boot:run
 docker compose up --build
 ```
 
+> `app` 服务设置了 `restart: unless-stopped`：MySQL 首次初始化时会短暂重启一次，若应用恰好在这时启动失败，Docker 会自动重试。
+
 - 应用：<http://localhost:8080>
 - Swagger：<http://localhost:8080/swagger-ui.html>
 - MySQL：`localhost:3306`，库 `hrms`，用户 `hrms / hrms`
@@ -174,8 +176,8 @@ mvn test
 
 - H2 `dev` profile：10 个自动化测试全部通过；接口冒烟测试通过（登录、部门树、入职→转正→调动、CSV 迁移、幂等重放、外部同步、审计）。
 - 本地便携服务：MySQL 8.0.29 + Redis 5.0.14.1 + Kafka 3.9.1 验证了完整链路；部门树缓存二次读取正常；Kafka 消费写入 `event_log`（入职/转正/调动共 3 条事件）。
-- 这台机器没有安装 Docker，`docker compose up --build` 尚未在本机实际执行；Compose 配置按 MySQL 8.4 / Redis 7.4 / Kafka 3.9.0 编写。
-- 本地 Redis 5 较旧：`/actuator/health` 的 Redis health indicator 解析 `INFO` 会报错，但幂等键、部门树缓存等 Redis 读写均验证正常；Docker 使用 Redis 7.4，尚未在本机验证该版本的健康检查。
+- Docker Compose：Windows 11 + Docker Desktop 4.103.0（Hyper-V 后端）/ Engine 29.10.2 / Compose 5.8.1；`docker compose up --build` 完成镜像构建并启动 MySQL 8.4.13、Redis 7.4.12、Kafka 3.9.0 和应用；首次启动遇到 MySQL 初始化阶段短暂重启导致连接被拒，为 `app` 增加 `restart: unless-stopped` 后应用自动恢复，`/actuator/health` 返回 UP（MySQL、Redis），Swagger 正常；`scripts/smoke-test.mjs` 全部通过（登录、部门树、入职→转正→调动、CSV 迁移及幂等重放、飞书同步及幂等重放、审计）；Kafka 消费者成功消费入职/转正/调动 3 条事件并写入 `event_log`。
+- 本地便携 Redis 5.0.14.1 的 `/actuator/health` Redis health indicator 仍有兼容问题；Docker Compose 使用 Redis 7.4.12，health indicator 已验证为 UP（version 7.4.12）。
 
 ## API 示例
 

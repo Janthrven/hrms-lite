@@ -50,6 +50,7 @@ services:
 
   app:
     build: .
+    restart: unless-stopped
     environment:
       SPRING_PROFILES_ACTIVE: docker
       MYSQL_USER: hrms
