@@ -1,0 +1,14 @@
+target/
+data/
+logs/
+*.log
+.env
+
+.idea/
+*.iml
+.vscode/
+*.swp
+.DS_Store
+
+### Maven wrapper ###
+!.mvn/wrapper/maven-wrapper.jar

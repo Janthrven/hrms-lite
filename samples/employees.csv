@@ -1,0 +1,4 @@
+employeeNo,name,deptCode,position,email,mobile,status,hireDate
+E1001,陈一,RD-BE,Java 开发工程师,chenyi@example.com,13900000001,ACTIVE,2026-12-01
+E1002,林二,RD-FE,前端开发工程师,liner@example.com,13900000002,PROBATION,2026-12-10
+E1003,黄三,HR,HRBP,huangsan@example.com,13900000003,ACTIVE,2026-11-15

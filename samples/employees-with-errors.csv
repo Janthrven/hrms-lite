@@ -1,0 +1,6 @@
+employeeNo,name,deptCode,position,email,mobile,status,hireDate
+E1004,周四,RD-BE,测试工程师,zhousi@example.com,13900000004,ACTIVE,2026-10-01
+E1005,吴五,NO-SUCH-DEPT,后端开发工程师,wuwu@example.com,13900000005,ACTIVE,2026-10-01
+E1006,郑六,RD-BE,后端开发工程师,bad-email,13900000006,ACTIVE,2026-10-01
+E1007,孙七,RD-BE,后端开发工程师,sunqi@example.com,13900000007,PROBATION,2026-10-01
+E1007,重复工号,RD-BE,后端开发工程师,dup@example.com,13900000008,ACTIVE,2026-10-01
